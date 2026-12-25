@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>A Little Surprise for Pia ♡</title>
+<style>
+:root{--pink:#d985a7;--deep:#a9577b;--pale:#fff0f5;--ink:#704e60;--white:#fffdfd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffafd;color:var(--ink);font-family:Georgia,serif}
+button{font:inherit;cursor:pointer}a{color:inherit}
+.page{min-height:100svh;display:none;position:relative;overflow:hidden;padding:35px 18px 70px}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pink-bg{background:radial-gradient(circle at 12% 18%,#ffe0eb 0 8%,transparent 9%),radial-gradient(circle at 90% 80%,#fbd8e5 0 10%,transparent 11%),linear-gradient(145deg,#fff7fa,#ffe7f0)}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b77b94;text-align:center}
+h1,h2{font-weight:normal;color:var(--deep);text-align:center}
+h1{font-size:clamp(3.2rem,11vw,6.5rem);line-height:1.02;margin:18px 0}
+h2{font-size:clamp(2.1rem,7vw,3.5rem);margin:10px 0 14px}
+p{line-height:1.8}
+.center{text-align:center;max-width:720px;margin:auto;position:relative;z-index:2}
+.btn{border:0;border-radius:999px;background:var(--pink);color:white;padding:14px 25px;box-shadow:0 8px 22px #d68aa944;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#bd6d90}
+.small{font:12px Arial,sans-serif;color:#a8798e;margin-top:18px}
+nav{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:#fffdf0eF;border:1px solid #f3dce5;border-radius:999px;padding:7px;box-shadow:0 5px 24px #a85e7d20;max-width:calc(100% - 20px)}
+nav button{border:0;background:transparent;color:#9c5b79;font:11px Arial,sans-serif;padding:9px 11px;border-radius:30px}
+nav button.active{background:#f8dce7}
+.envelope-area{width:min(310px,78vw);height:205px;position:relative;margin:28px auto 22px;cursor:pointer;perspective:800px}
+.envelope{position:absolute;inset:35px 0 0;background:#efabc4;border-radius:8px;box-shadow:0 12px 28px #b76e8c30}
+.envelope:before{content:"";position:absolute;inset:0;background:#f6c5d6;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform .8s;z-index:3}
+.envelope:after{content:"";position:absolute;inset:0;background:#e99ab7;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);font-size:34px;transition:.3s}
+.envelope.open:before{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.letterbox{display:none;max-width:690px;width:100%;background:#fffdfd;border:1px solid #f1d4df;border-radius:20px;padding:clamp(23px,5vw,42px);box-shadow:0 15px 45px #b76e8c18;text-align:left;white-space:pre-line;line-height:1.9;font-size:clamp(1rem,2.5vw,1.13rem)}
+.letterbox.show{display:block;animation:fade .8s ease}
+.letter-title{text-align:center;color:var(--deep);font-size:1.7rem;margin-bottom:18px}
+.gallery{width:min(980px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px auto}
+.polaroid{background:white;padding:10px 10px 17px;box-shadow:0 8px 26px #a85e7d18;border:1px solid #f6e3eb;transform:rotate(var(--tilt));transition:.25s}
+.polaroid:hover{transform:rotate(0) translateY(-5px)}
+.polaroid img{width:100%;height:230px;object-fit:cover;display:block}
+.polaroid p{text-align:center;margin:12px 2px 0;font-size:1rem}
+.gallery-note{font:12px Arial,sans-serif;color:#a8798e;text-align:center}
+.reasons{width:min(780px,100%);display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:25px auto}
+.reason{min-height:82px;border:1px solid #f3d6e2;background:#fff;border-radius:17px;padding:18px;color:#80596a;text-align:left;box-shadow:0 6px 18px #c87b9810;transition:.2s}
+.reason:hover{transform:translateY(-3px)}.reason span{color:#d985a7;margin-right:9px}
+.reason-note{font:12px Arial,sans-serif;color:#a8798e;text-align:center}
+.final-card{max-width:700px;width:100%;background:#fffdfd;border:1px solid #f2d8e2;border-radius:24px;padding:clamp(24px,6vw,52px);box-shadow:0 15px 45px #b76e8c18;line-height:1.95;font-size:clamp(1rem,2.6vw,1.15rem);white-space:pre-line}
+.hidden{display:none}.hidden.show{display:block;animation:fade 1s ease}
+.heart{position:fixed;bottom:-30px;z-index:20;pointer-events:none;animation:floatUp 5s linear forwards;color:#d985a7}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.polaroid img{height:190px}nav{gap:0}nav button{padding:9px 8px;font-size:10px}}
+@media(max-width:430px){.gallery{grid-template-columns:1fr 1fr}.polaroid img{height:155px}.polaroid p{font-size:.88rem}.reasons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav aria-label="Pages">
+<button class="active" data-go="1">Home</button><button data-go="2">Letter</button><button data-go="3">Photos</button><button data-go="4">Why you</button><button data-go="5">♡</button>
+</nav>
+
+<section class="page pink-bg active" id="page1">
+ <div class="center">
+  <div class="eyebrow">a tiny surprise, made just for you</div>
+  <h1>Hi Pia <span>♡</span></h1>
+  <p>Click this little button for a little surprise.</p>
+  <button class="btn" onclick="go(2)">A little surprise ♡</button>
+  <div class="small">made with lots of love</div>
+ </div>
+</section>
+
+<section class="page pink-bg" id="page2">
+ <div class="center">
+  <div class="eyebrow">something I wanted you to read</div>
+  <h2>A letter for you ♡</h2>
+  <p>Tap the pink envelope to open your letter.</p>
+  <div class="envelope-area" id="envelopeArea" role="button" tabindex="0" aria-label="Open the letter">
+   <div class="envelope" id="envelope"><div class="seal">♡</div></div>
+  </div>
+  <div class="letterbox" id="letterbox"><div class="letter-title">Dear Pia, ♡</div>I can not express how crazily my life has changed since I've met you. Everything feels unreal, like a dream. Your presence makes even dullest days of my life bright. I will cherish you for eternity. I love you to the moon and back.
+
+You will forever be "my crazy girlfriend 🥰🤪"
+
+Mwaahhh😽😽</div>
+ </div>
+</section>
+
+<section class="page pink-bg" id="page3">
+ <div class="center" style="width:min(1050px,100%)">
+  <div class="eyebrow">little moments, big feelings</div><h2>Our little memories ♡</h2>
+  <p>Six little snapshots I want to keep close.</p>
+  <div class="gallery">
+   <article class="polaroid" style="--tilt:-1.5deg"><img src="images/photo1.jpg" alt="Memory 1"><p>guchha 😡</p></article>
+   <article class="polaroid" style="--tilt:1.2deg"><img src="images/photo2.jpg" alt="Memory 2"><p>don't look at me like that 🤭</p></article>
+   <article class="polaroid" style="--tilt:-.8deg"><img src="images/photo3.jpg" alt="Memory 3"><p>one pucchi please 😽</p></article>
+   <article class="polaroid" style="--tilt:1.3deg"><img src="images/photo4.jpg" alt="Memory 4"><p>my eepy lil princess 🥺</p></article>
+   <article class="polaroid" style="--tilt:-1deg"><img src="images/photo5.jpg" alt="Memory 5"><p>mumma ki stylish beti 🥰🤪</p></article>
+   <article class="polaroid" style="--tilt:1deg"><img src="images/photo6.jpg" alt="Memory 6"><p>yummy 🤤</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="page pink-bg" id="page4">
+ <div class="center" style="width:min(850px,100%)">
+  <div class="eyebrow">the list could go on forever</div><h2>Things I adore about you ♡</h2>
+  <p>Tap each little card for a reminder.</p>
+  <div class="reasons">
+   <button class="reason" data-message="Your sleepy voice. I could listen to it forever. ♡"><span>♡</span>Your sleepy voice</button>
+   <button class="reason" data-message="Your smile makes everything feel a little brighter. 🌷"><span>♡</span>Your smile</button>
+   <button class="reason" data-message="Your cheek apples are ridiculously adorable. 🍎"><span>♡</span>Your cheek apples</button>
+   <button class="reason" data-message="Your silly little expressions never fail to make me smile. 🤭"><span>♡</span>Your silly little expressions</button>
+   <button class="reason" data-message="Your eyes — yes, your eyes. I had to say it twice. 👀"><span>♡</span>Your eyes</button>
+   <button class="reason" data-message="Your craziness 🥰🤪 is one of my favourite things."><span>♡</span>Your craziness 🥰🤪</button>
+   <button class="reason" data-message="You make even the most ordinary days feel special. ☀️"><span>♡</span>The way you make ordinary days special</button>
+   <button class="reason" data-message="You know how to lift me up whenever I feel low. Thank you for that. 💗"><span>♡</span>Your ability to lift me up whenever I feel low</button>
+   <button class="reason" data-message="AND DID I MENTION YOUR SLEEPY VOICE? 😭😽"><span>♡</span>And did I mention your sleepy voice?</button>
+  </div>
+  <div class="reason-note">Every card has a little message. ♡</div>
+ </div>
+</section>
+
+<section class="page pink-bg" id="page5">
+ <div class="center">
+  <div class="eyebrow">before you go…</div><h2>One last thing, Pia... ♡</h2>
+  <div style="font-size:64px;margin:18px">💗</div>
+  <p>There's one more little thing I want you to know.</p>
+  <button class="btn" id="finalReveal">Open your final surprise 💌</button>
+  <div class="final-card hidden" id="finalMessage" style="margin-top:25px;text-align:left">For my Pia ♡
+
+I don't know what the future holds for us, but I know that meeting you is one of the most beautiful things that has ever happened to me.
+
+Thank you for being my happiness, my comfort and my favourite person.
+
+I hope I get to make you smile on countless ordinary days, create endless memories with you and remind you how special you are.
+
+If I could go back and live everything all over again, I'd still choose to find you.
+
+I love you, Pia. Always. ❤️
+
+<div style="text-align:right;color:#c87598;font-style:italic;margin-top:15px">Mwaahhh 😽</div></div>
+  <button class="btn hidden" id="replay" style="margin-top:22px" onclick="go(1)">Start our little story again ↺</button>
+ </div>
+</section>
+
+<script>
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page'+n).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',Number(b.dataset.go)===n));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.go))));
+const env=document.getElementById('envelopeArea');
+function openLetter(){document.getElementById('envelope').classList.add('open');setTimeout(()=>document.getElementById('letterbox').classList.add('show'),650);hearts(9)}
+env.addEventListener('click',openLetter);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+document.querySelectorAll('.reason').forEach(btn=>btn.addEventListener('click',()=>{btn.textContent=btn.dataset.message;btn.disabled=true;hearts(2)}));
+function hearts(count){for(let i=0;i<count;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✿'][i%3];h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*20)+'px';h.style.animationDuration=(4+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),7500)}}
+document.getElementById('finalReveal').addEventListener('click',()=>{document.getElementById('finalMessage').classList.add('show');document.getElementById('replay').classList.remove('hidden');document.getElementById('finalReveal').textContent='A little love, just for you ♡';hearts(28)});
+</script>
+</body>
+</html>
